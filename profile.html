@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Samson | Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Font Awesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    :root{
+      --yellow:#f5c518;
+      --black:#0f0f0f;
+      --gray:#1e1e1e;
+      --light-gray:#b5b5b5;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI", sans-serif;}
+    body{background:var(--black);color:white;overflow-x:hidden;}
+
+    /* Animated background gradient */
+    .hero{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background: linear-gradient(-45deg, #0f0f0f, #1e1e1e, #333, #000);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position:relative;
+      overflow:hidden;
+    }
+
+    @keyframes gradientBG{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .hero h1{
+      font-size:48px;
+      color:var(--yellow);
+      margin-bottom:12px;
+    }
+    .hero p{
+      color:var(--light-gray);
+      font-size:18px;
+    }
+
+    nav{
+      position:absolute;
+      top:20px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:15px;
+      z-index:10;
+    }
+    nav button{
+      background:var(--gray);
+      border:none;
+      color:var(--light-gray);
+      padding:10px 18px;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    nav button:hover, nav button.active{
+      background:var(--yellow);
+      color:black;
+    }
+
+    /* Cards section */
+    .section{
+      padding:60px 20px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+    .section h2{
+      font-size:32px;
+      color:var(--yellow);
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid #333;
+      border-radius:14px;
+      padding:25px;
+      text-align:center;
+      transition:transform 0.4s, box-shadow 0.4s;
+      opacity:0;
+      transform: translateY(40px);
+    }
+
+    .card.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .card i{
+      font-size:36px;
+      color:var(--yellow);
+      margin-bottom:12px;
+    }
+    .card h3{
+      font-size:20px;
+      margin-bottom:10px;
+    }
+    .card p{
+      font-size:14px;
+      color:var(--light-gray);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px 10px;
+      background:#111;
+      color:#777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <nav>
+      <button class="tab-btn active" data-tab="profile">Profile</button>
+      <button class="tab-btn" data-tab="projects">Projects</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+      <button class="tab-btn" data-tab="contact">Contact</button>
+    </nav>
+    <h1>Samson</h1>
+    <p>Founder • Vision Builder • Tech & Startup Enthusiast</p>
+  </div>
+
+  <div class="section" id="profile">
+    <h2>About Me</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-user"></i>
+        <h3>Founder</h3>
+        <p>Building scalable service platforms and digital products like Neophify.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-lightbulb"></i>
+        <h3>Vision Builder</h3>
+        <p>Designing ideas from concept to MVP with clean UX & UI principles.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Tech Enthusiast</h3>
+        <p>Web dev, AI tools, and digital products are my playgrounds.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="projects">
+    <h2>Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-network-wired"></i>
+        <h3>Neophify</h3>
+        <p>Service & business-sharing ecosystem with profit-sharing & local investment.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-store"></i>
+        <h3>Shopify Store</h3>
+        <p>Selling products online integrated with Leopard Courier shipping.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-pencil-ruler"></i>
+        <h3>Figma to HTML</h3>
+        <p>Converting designs to functional web pages with clean layouts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="skills">
+    <h2>Skills</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-code"></i>
+        <h3>Web Development</h3>
+        <p>Frontend + backend development skills for full-stack projects.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-paint-brush"></i>
+        <h3>UI / UX Design</h3>
+        <p>Creating intuitive and aesthetic user experiences.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-robot"></i>
+        <h3>AI Tools</h3>
+        <p>Utilizing AI tools to enhance productivity and automation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="contact">
+    <h2>Contact Me</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p>samsonstt72@gmail.com</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-comments"></i>
+        <h3>Message</h3>
+        <form onsubmit="alert('Thanks! Message sent.'); return false;">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="submit-btn">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Samson • Designed in Yellow, Gray & Black
+  </footer>
+
+  <script>
+    // Tabs functionality
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+
+    tabs.forEach(tab=>{
+      tab.addEventListener('click',()=>{
+        tabs.forEach(t=>t.classList.remove('active'));
+        sections.forEach(s=>s.scrollIntoView({behavior:"smooth"})); // scroll to section
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.tab);
+        target.scrollIntoView({behavior:"smooth"});
+      });
+    });
+
+    // Scroll animations for cards
+    const cards = document.querySelectorAll('.card');
+    window.addEventListener('scroll',()=>{
+      const triggerBottom = window.innerHeight / 5 * 4;
+      cards.forEach(card=>{
+        const cardTop = card.getBoundingClientRect().top;
+        if(cardTop < triggerBottom){
+          card.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
